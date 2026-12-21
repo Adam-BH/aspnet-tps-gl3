@@ -1,0 +1,51 @@
+@model MovieDetailsViewModel
+@{ ViewData["Title"] = Model.Movie.Name; }
+
+<h2 class="page-title">@Model.Movie.Name</h2>
+<p><strong>Genre :</strong> @Model.Movie.Genre?.Name</p>
+<p><strong>Disponible :</strong> @(Model.Movie.IsAvailable ? "Oui" : "Non")</p>
+
+@if (Model.Movie.IsAvailable)
+{
+    <form asp-action="Rent" asp-route-id="@Model.Movie.Id" method="post" class="row g-2 mb-4">
+        <div class="col-auto">
+            <select name="customerId" class="form-select" aria-label="Client">
+                @foreach (var customer in Model.Customers)
+                {
+                    <option value="@customer.Id">@customer.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto"><button type="submit" class="btn btn-success">Louer</button></div>
+    </form>
+}
+
+<h4>Avis des clients</h4>
+@if (!Model.ReviewsAvailable)
+{
+    <p class="text-danger">Les avis sont indisponibles (MongoDB ne répond pas).</p>
+}
+else if (Model.AverageRating is null)
+{
+    <p>Aucun avis pour le moment.</p>
+}
+else
+{
+    <p><strong>Note moyenne :</strong> @Model.AverageRating.Value.ToString("0.0") / 5 (@Model.Reviews.Count avis)</p>
+    <ul>
+        @foreach (var review in Model.Reviews)
+        {
+            <li>
+                @review.Rating/5
+                @if (review.Spoiler == true) { <span class="badge bg-warning text-dark">spoiler</span> }
+                @review.Comment
+                @if (review.Tags is not null) { <em>(@string.Join(", ", review.Tags))</em> }
+                @if (review.Language is not null) { <small>[@review.Language]</small> }
+            </li>
+        }
+    </ul>
+}
+
+<h4>Donner un avis</h4>
+<partial name="_ReviewForm" model="new ReviewFormViewModel { MovieId = Model.Movie.Id }" />
+<a asp-action="Index">Retour à la liste</a>
