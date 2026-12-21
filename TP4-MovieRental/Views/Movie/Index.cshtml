@@ -1,0 +1,47 @@
+@model MovieIndexVm
+@{ ViewData["Title"] = "Films"; }
+
+<h2 class="page-title">Liste des films</h2>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3 align-items-center">
+    <div class="col-auto"><input name="keyword" value="@Model.Keyword" class="form-control" placeholder="Nom du film" aria-label="Nom du film" /></div>
+    <div class="col-auto">
+        <select name="genreId" class="form-select" asp-items="ViewBag.Genres" aria-label="Genre"><option value="">Tous les genres</option></select>
+    </div>
+    <div class="col-auto form-check">
+        <input id="onlyAvailable" name="onlyAvailable" type="checkbox" value="true" checked="@Model.OnlyAvailable" class="form-check-input" />
+        <label class="form-check-label" for="onlyAvailable">Disponibles seulement</label>
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-primary">Rechercher</button></div>
+    @if (Model.GenreId is not null)
+    {
+        <div class="col-auto"><a asp-action="ByGenre" asp-route-id="@Model.GenreId">Films disponibles de ce genre (paginés)</a></div>
+    }
+</form>
+
+@if (User.IsInRole(Roles.Admin))
+{
+    <p><a class="btn btn-primary" asp-action="Create">Ajouter un film</a></p>
+}
+
+<table class="table table-striped align-middle">
+    <thead><tr><th>Nom</th><th>Genre</th><th>Disponible</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var item in Model.Movies)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.GenreName</td>
+                <td>@(item.IsAvailable ? "Oui" : "Non")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Détails</a>
+                    @if (User.IsInRole(Roles.Admin))
+                    {
+                        <span>|</span> <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                        <span>|</span> <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

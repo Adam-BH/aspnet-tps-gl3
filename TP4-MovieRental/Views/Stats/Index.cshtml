@@ -1,0 +1,30 @@
+@model StatsVm
+@{ ViewData["Title"] = "Statistiques"; }
+
+<h2 class="page-title">Statistiques</h2>
+<p>Nombre moyen de locations par client : <strong>@Model.AverageRentalsPerCustomer.ToString("0.00")</strong></p>
+<p><a asp-action="Sql">SQL généré (requête n°4)</a></p>
+
+<h4>Films par genre</h4>
+<ul>
+    @foreach (var item in Model.MoviesByGenre)
+    {
+        <li>@item.GenreName : @item.MovieCount</li>
+    }
+</ul>
+
+<h4>Films les plus loués</h4>
+<ul>
+    @foreach (var item in Model.MostRented)
+    {
+        <li>@item.Title : @item.RentalCount</li>
+    }
+</ul>
+
+<h4>Films jamais loués</h4>
+<ul>
+    @foreach (var item in Model.NeverRented)
+    {
+        <li>@item.Name (@item.GenreName)</li>
+    }
+</ul>

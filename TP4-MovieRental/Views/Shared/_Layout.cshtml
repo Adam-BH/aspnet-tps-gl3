@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MovieRental</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-light bg-light border-bottom mb-3">
+        <div class="container">
+            <a class="navbar-brand" asp-area="" asp-controller="Movie" asp-action="Index">MovieRental</a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" asp-area="" asp-controller="Movie" asp-action="Index">Films</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="nav-link" asp-area="" asp-controller="Rental" asp-action="MesLocations">Mes locations</a>
+                }
+                @if (User.IsInRole(Roles.Admin))
+                {
+                    <a class="nav-link" asp-area="" asp-controller="Genre" asp-action="Index">Genres</a>
+                    <a class="nav-link" asp-area="" asp-controller="UserManagement" asp-action="Index">Utilisateurs</a>
+                    <a class="nav-link" asp-area="" asp-controller="Stats" asp-action="Index">Statistiques</a>
+                }
+            </div>
+            <partial name="_LoginPartial" />
+        </div>
+    </nav>
+    <main class="container pb-3">
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success">@success</div>
+        }
+        @RenderBody()
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

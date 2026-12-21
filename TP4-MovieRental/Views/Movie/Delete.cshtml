@@ -1,0 +1,10 @@
+@model Movie
+@{ ViewData["Title"] = "Supprimer"; }
+
+<h2 class="page-title">Supprimer le film</h2>
+<p>Voulez-vous vraiment supprimer <strong>@Model.Name</strong> ?</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-secondary" asp-action="Index">Annuler</a>
+</form>

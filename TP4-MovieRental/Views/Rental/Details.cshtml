@@ -1,0 +1,7 @@
+@model RentalHistoryVm
+@{ ViewData["Title"] = "Location"; }
+
+<h2 class="page-title">Location n° @Model.RentalId</h2>
+<p><strong>Film :</strong> @Model.MovieTitle</p>
+<p><strong>Date :</strong> @Model.RentedAt.ToString("dd/MM/yyyy HH:mm") UTC</p>
+<a asp-action="MesLocations">Retour à mes locations</a>
