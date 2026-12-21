@@ -1,0 +1,48 @@
+@model MovieIndexViewModel
+@{
+    ViewData["Title"] = "Films";
+    // Un clic sur la colonne déjà triée inverse l'ordre
+    var nameSort = Model.SortOrder == "name" ? "name_desc" : "name";
+    var genreSort = Model.SortOrder == "genre" ? "genre_desc" : "genre";
+}
+
+<h2 class="page-title">Liste des films</h2>
+<p><a class="btn btn-primary" asp-action="Create">Ajouter un film</a></p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th><a asp-action="Index" asp-route-sortOrder="@nameSort" asp-route-pageSize="@Model.PageSize">Nom</a></th>
+            <th><a asp-action="Index" asp-route-sortOrder="@genreSort" asp-route-pageSize="@Model.PageSize">Genre</a></th>
+            <th>Disponible</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Movies)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Genre?.Name</td>
+                <td>@(item.IsAvailable ? "Oui" : "Non")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    @if (Model.HasPrevious)
+    {
+        <a asp-action="Index" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">Précédent</a>
+    }
+    <span>Page @Model.Page / @Model.TotalPages</span>
+    @if (Model.HasNext)
+    {
+        <a asp-action="Index" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">Suivant</a>
+    }
+</nav>

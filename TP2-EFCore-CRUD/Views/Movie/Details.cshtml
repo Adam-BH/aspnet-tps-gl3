@@ -1,0 +1,41 @@
+@model MovieDetailsViewModel
+@{ ViewData["Title"] = Model.Movie.Name; }
+
+<h2 class="page-title">@Model.Movie.Name</h2>
+<p><strong>Genre :</strong> @Model.Movie.Genre?.Name</p>
+<p><strong>Disponible :</strong> @(Model.Movie.IsAvailable ? "Oui" : "Non")</p>
+
+<h4>Avis des clients</h4>
+@if (!Model.ReviewsAvailable)
+{
+    <p class="text-danger">Les avis sont indisponibles (MongoDB ne répond pas).</p>
+}
+else if (!Model.Reviews.Any())
+{
+    <p>Aucun avis pour le moment.</p>
+}
+<ul>
+    @foreach (var review in Model.Reviews)
+    {
+        <li>
+            @review.Rating/5 @review.Comment
+            @if (review.Tags is { Count: > 0 })
+            {
+                <em>(@string.Join(", ", review.Tags))</em>
+            }
+        </li>
+    }
+</ul>
+
+<h4>Donner un avis</h4>
+<form asp-action="AddReview" method="post" class="mb-3">
+    <input type="hidden" name="movieId" value="@Model.Movie.Id" />
+    <div class="mb-2"><label class="form-label" for="rating">Note (1 à 5)</label>
+        <input id="rating" name="rating" type="number" min="1" max="5" value="5" class="form-control" required /></div>
+    <div class="mb-2"><label class="form-label" for="comment">Commentaire</label>
+        <textarea id="comment" name="comment" class="form-control"></textarea></div>
+    <div class="mb-2"><label class="form-label" for="tags">Étiquettes (séparées par des virgules)</label>
+        <input id="tags" name="tags" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Envoyer</button>
+</form>
+<a asp-action="Index">Retour à la liste</a>
