@@ -1,8 +1,22 @@
 @model IEnumerable<AspCoreFirstApp.Models.Movie>
-
-<h2>Test Vue Index</h2>
-
-@foreach (var item in Model)
-{
-    <h3>@item.Name</h3>
+@{
+    ViewData["Title"] = "Liste des films";
 }
+
+<h2 class="page-title">Liste des Films</h2>
+
+<table class="movie-table">
+    <thead>
+        <tr><th>ID</th><th>Nom</th><th>Image</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td><a asp-controller="Movie" asp-action="Details" asp-route-id="@item.Id">@item.Name</a></td>
+                <td><div class="poster poster-small">@item.Name?[0]</div></td>
+            </tr>
+        }
+    </tbody>
+</table>

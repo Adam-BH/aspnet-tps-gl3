@@ -1,0 +1,29 @@
+@model AspCoreFirstApp.Models.MovieCustomerViewModel
+@{
+    ViewData["Title"] = Model.Movie.Name;
+}
+
+<h2 class="page-title">Détails du Film</h2>
+
+<div class="movie-details">
+    <div class="poster">@Model.Movie.Name</div>
+    <div class="movie-info">
+        <p><strong>ID :</strong> @Model.Movie.Id</p>
+        <p><strong>Nom :</strong> @Model.Movie.Name</p>
+        <p><strong>Clients ayant réservé ce film :</strong></p>
+        @if (Model.Customers.Any())
+        {
+            <ul>
+                @foreach (var customer in Model.Customers)
+                {
+                    <li>@customer.Name</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>Aucun client.</p>
+        }
+        <a asp-controller="Movie" asp-action="Index">Retour à la liste</a>
+    </div>
+</div>

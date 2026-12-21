@@ -12,7 +12,7 @@ Frameworks de développement — Travaux Pratiques. ASP.NET Core MVC on **.NET 8
 ## Lancer le projet
 
 ```bash
-cd ~/REPOS/TPs/ASPNET/TP1-AspCoreFirstApp
+cd TP1-AspCoreFirstApp
 code .            # ouvrir dans VS Code
 dotnet watch      # lance l'app + recharge auto à chaque sauvegarde
 ```
@@ -41,8 +41,8 @@ Puis ouvrir :
 
 ```
 Program.cs             → démarrage + routage (MapControllerRoute / MapControllers)
-Controllers/           → MovieController.cs
-Models/                → Movie.cs (+ Customer, MovieCustomerViewModel à créer)
+Controllers/           → MovieController.cs, ReleaseController.cs
+Models/                → Movie.cs, Customer.cs, MovieCustomerViewModel.cs
 Views/Movie/           → Index.cshtml  (1 dossier par contrôleur, 1 fichier par action)
 Views/Shared/          → _Layout.cshtml (menu, CSS commun)
 wwwroot/               → CSS / JS / images
@@ -59,13 +59,13 @@ wwwroot/               → CSS / JS / images
 
 ## Exercices « C'est à vous »
 
-- [ ] 1. `ByRelease(year, month)` sur `/Movie/released/2020/03` (conventionnel + attributs)
-- [ ] 2. Tester sans le mois → rendre `month` optionnel
-- [ ] 3. Contraintes `int:length(4)` et `int:range(1,12)`
-- [ ] 4. Réécrire Index / Edit / ByRelease en routage par attributs ; rôle de `MapControllers()`
-- [ ] 5. `MovieCustomerViewModel` + action `Details(int id)` + vue
-- [ ] 6. `CustomerDetails(int id)` → nom ou « Client introuvable »
-- [ ] 7. Vues Razor stylées (tableau centré, détails alignés)
+- [x] 1. `ByRelease(year, month)` sur `/Movie/released/2020/03` (conventionnel + attributs)
+- [x] 2. Tester sans le mois → rendre `month` optionnel
+- [x] 3. Contraintes `int:length(4)` et `int:range(1,12)`
+- [x] 4. Réécrire Index / Edit / ByRelease en routage par attributs ; rôle de `MapControllers()`
+- [x] 5. `MovieCustomerViewModel` + action `Details(int id)` + vue
+- [x] 6. `CustomerDetails(int id)` → nom ou « Client introuvable »
+- [x] 7. Vues Razor stylées (tableau centré, détails alignés)
 
 ## Git
 

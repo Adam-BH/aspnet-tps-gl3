@@ -20,3 +20,13 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* TP1 : liste et détails des films */
+.page-title { text-align: center; margin: 1.5rem 0; }
+.movie-table { width: 75%; margin: 0 auto; border-collapse: collapse; }
+.movie-table th, .movie-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid #ddd; }
+.movie-table tbody tr:nth-child(odd) { background: #f3f3f3; }
+.movie-details { display: flex; gap: 2rem; justify-content: center; align-items: flex-start; }
+.movie-info { min-width: 20rem; padding: 1.25rem; border: 1px solid #ddd; border-radius: 8px; }
+.poster { width: 180px; height: 260px; display: flex; align-items: center; justify-content: center; text-align: center; background: #e2e6ea; border: 1px solid #ccc; border-radius: 6px; }
+.poster-small { width: 48px; height: 68px; }
